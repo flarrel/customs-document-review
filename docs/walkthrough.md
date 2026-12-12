@@ -4,7 +4,7 @@
 2. Pada PIB, lihat halaman, nomor baris, dan kutipan sumber di bawah salah satu kolom. Unduh PDF untuk melihat dokumen asal.
 3. Pilih **Selesaikan pemeriksaan** lalu **Unduh JSON**.
 4. Buka contoh **Ekspor · perlu ditinjau**. Manifest mencatat berat bruto yang berbeda. Uraian “Kopi kemasan” juga belum cukup untuk mencocokkan kode HS dengan contoh referensi.
-5. Pada dokumen simulasi ini, angka di PEB dan AWB sama. Gunakan angka itu untuk contoh koreksi pada manifest. Untuk uraian barang, lanjutkan contoh dengan informasi tambahan bahwa barangnya biji kopi Arabika sangrai utuh dan tidak didekafein. Pilih **Selesaikan pemeriksaan**. Unduh JSON setelah kedua masalah selesai.
+5. Untuk kiriman contoh ini, gunakan berat yang tercatat pada PEB dan AWB untuk mengoreksi nilai pada manifest. Isi uraian dengan “Biji kopi Arabika sangrai utuh, tidak dekafein”, lalu pilih **Selesaikan pemeriksaan** dan unduh JSON.
 
 ## Cara kerja
 
@@ -20,7 +20,7 @@ Aplikasi membaca baris teks dari PDF dan menyimpan halaman serta kutipan asal. M
 | AWB | 16 | 48/48 | 48/48 |
 | Total | 48 | 208/208 | 208/208 |
 
-Kedua metode memperoleh hasil yang sama pada PDF simulasi dengan tata letak yang ditahan dari pelatihan. Uji HS memakai pasangan kode dan uraian dari label. Keempat kategori masing-masing berisi empat kasus. Keenam belas kasus diberi hasil yang benar, dengan nol kasus peringatan yang keliru dianggap cocok. PDF nyata dapat memiliki banyak baris barang, tabel, atau hanya gambar. Angka di atas berlaku untuk contoh pengujian ini.
+Kedua metode memperoleh hasil yang sama pada 48 PDF contoh dengan tata letak di luar data pelatihan. Uji HS memakai pasangan kode dan uraian dari label. Semua 16 kasus mendapat hasil yang sesuai, dengan nol peringatan yang keliru dianggap cocok. Hasil ini berlaku untuk data contoh. PDF dengan banyak baris barang, tabel, atau tanpa lapisan teks perlu diperiksa langsung.
 
 ## Temuan QA dan uji ulang
 

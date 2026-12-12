@@ -1,6 +1,6 @@
 # Customs Document Review
 
-A local review workspace for Indonesian air cargo documents. Check a PIB or PEB against its manifest and airway bill, review the extracted values, and export the checked shipment as JSON.
+A local review tool for Indonesian air cargo documents. Upload the PIB or PEB, manifest, and airway bill for one shipment. Trace extracted fields to the source PDF, resolve differences in weight or package count, check the declared HS code against the included reference, and export the reviewed shipment as JSON.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ python3 -m venv .venv
 
 Open http://127.0.0.1:5000 and choose **Impor · cocok**. The app should show that the required fields are complete and the documents agree. Choose **Selesaikan pemeriksaan**, then **Unduh JSON**. The **Ekspor · perlu ditinjau** sample flags a weight discrepancy and a vague goods description.
 
-The app generates its example data and trains a small classifier on first launch. Uploaded PDFs, review records, and generated data are stored under `.runtime/`. PDFs with no text layer can be reviewed by entering the fields manually.
+The app generates its sample dataset when needed and trains a small classifier at startup. Uploaded PDFs, review records, and generated data are stored under `.runtime/`. Enter fields manually when a PDF has no text layer.
 
 - [Panduan dokumen dan label](docs/documents.md)
 - [Contoh pemeriksaan dan hasil uji](docs/walkthrough.md)
@@ -26,4 +26,4 @@ The app generates its example data and trains a small classifier on first launch
 .venv/bin/python -m customs.evaluate
 ```
 
-The review screen uses a four-code BTKI 2022 coffee subset. For other products or ambiguous descriptions, consult the applicable reference before completing the review. The demo uses simulated shipment records.
+The included reference covers four coffee codes from BTKI 2022. For other products or ambiguous descriptions, consult the applicable tariff reference before completing the review. The bundled shipments are generated examples.

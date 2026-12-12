@@ -30,9 +30,9 @@ def make_pdf(kind: str, fields: dict[str, str], layout: int, number: int) -> byt
     canvas = Canvas(output, pagesize=(595, 842), invariant=1)
     canvas.setTitle(f"{kind} - Contoh pengiriman")
     canvas.setFont("Helvetica-Bold", 19)
-    canvas.drawString(54, 782, f"{kind} / Contoh pengiriman")
+    canvas.drawString(54, 782, f"{kind} / Pengiriman udara")
     canvas.setFont("Helvetica", 11)
-    canvas.drawString(54, 752, "Dokumen simulasi")
+    canvas.drawString(54, 752, "Dokumen contoh")
     entries = list(fields)
     if layout:
         random.Random(number + layout).shuffle(entries)
