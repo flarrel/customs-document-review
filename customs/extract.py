@@ -1,4 +1,5 @@
 from dataclasses import asdict
+from collections import defaultdict
 import json
 import re
 from pathlib import Path
@@ -44,7 +45,7 @@ def train(labels):
 
 
 def extract(kind: str, candidates: list[Candidate], model=None, threshold=0.42) -> dict:
-    chosen = {}
+    by_field = defaultdict(list)
     probabilities = model.predict_proba([feature(row.key, row.value) for row in candidates]) if model is not None and candidates else ()
     for index, row in enumerate(candidates):
         if model is None:
@@ -54,6 +55,18 @@ def extract(kind: str, candidates: list[Candidate], model=None, threshold=0.42) 
             probability = probabilities[index]
             best = int(probability.argmax())
             field, score = model.classes_[best], float(probability[best])
-        if field in SCHEMAS[kind] and score >= threshold and score > chosen.get(field, {}).get("score", -1):
-            chosen[field] = {**asdict(row), "score": score}
+        if field in SCHEMAS[kind] and score >= threshold:
+            by_field[str(field)].append({**asdict(row), "score": score})
+    chosen = {}
+    for field, options in by_field.items():
+        best = max(options, key=lambda option: option["score"])
+        conflicting = any(
+            option["value"] != best["value"] and (
+                option["key"].casefold() == best["key"].casefold()
+                or best["score"] - option["score"] < 0.08
+            )
+            for option in options
+        )
+        if not conflicting:
+            chosen[field] = best
     return chosen
