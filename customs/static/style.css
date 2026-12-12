@@ -1,0 +1,27 @@
+:root{color-scheme:light;--ink:#152522;--muted:#506360;--line:#d7e0da;--brand:#164f43;--paper:#f4f6f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+a{color:var(--brand);text-underline-offset:3px}
+.top{background:#173d34;padding:18px max(22px,calc((100% - 1000px)/2))}
+.top a{font-weight:650;color:white;text-decoration:none}
+main{max-width:1044px;margin:auto;padding:34px 22px 64px}
+h1,h2{line-height:1.2;margin:0}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.04em}
+h2{font-size:20px}p{margin:8px 0 12px}
+.intro,.hint,small,.section-head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+section{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:white;padding:20px}
+.checks{background:#eaf2ea}.back{display:inline-block;margin-bottom:14px}
+.checks ul{padding-left:22px;margin:10px 0}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 0}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:8px;border:1px solid #abbdb5;border-radius:6px;color:var(--ink);background:white;font:inherit}
+button{cursor:pointer;border:1px solid var(--brand);border-radius:6px;background:var(--brand);color:white;font:inherit;padding:8px 14px}
+.example,.secondary{color:var(--brand);background:white}
+.example{display:flex;justify-content:space-between;width:100%;margin-top:12px;text-align:left}
+.recent{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+.recent small{display:block}.spaced{margin-top:24px}
+.section-head,.actions{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.field{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.field small{padding:0 0 8px;overflow-wrap:anywhere}
+.actions{justify-content:start;align-items:center;flex-wrap:wrap;margin-top:12px}
+.warning{color:#794422}
+:focus-visible{outline:3px solid #cc790b;outline-offset:2px}
+@media(max-width:620px){.grid,.field{grid-template-columns:1fr}.field{gap:3px}.field small{padding-bottom:0}.section-head{flex-wrap:wrap}}

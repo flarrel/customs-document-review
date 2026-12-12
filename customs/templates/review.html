@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}{{ packet.title }} · Pemeriksaan dokumen pabean{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">← Semua kiriman</a>
+<h1>{{ packet.title }}</h1>
+<p class="intro">Periksa nilai dari sumber sebelum menyelesaikan kiriman.</p>
+<section class="checks">
+  <h2>Hasil pemeriksaan</h2>
+  {% if problems %}
+    <ul>{% for problem in problems %}<li>{{ problem }}</li>{% endfor %}</ul>
+  {% else %}
+    <p>Kolom wajib lengkap dan data kiriman cocok.</p>
+  {% endif %}
+  {% for status, description in notices %}
+    <p><b>{{ status }}</b>{% if description %} · {{ description }}{% endif %}</p>
+  {% endfor %}
+  <a href="{{ code_source }}">{{ edition }}</a>
+</section>
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <input type="hidden" name="revision" value="{{ packet.revision }}">
+  {% for doc in documents %}
+    <section class="document">
+      <div class="section-head">
+        <div><h2>{{ doc.kind }}</h2><p>{{ about[doc.kind] }}</p></div>
+        <a href="{{ url_for('original', packet_id=packet.id, kind=doc.kind) }}">Unduh PDF</a>
+      </div>
+      {% if doc.warning %}<p class="warning">{{ doc.warning }}</p>{% endif %}
+      {% for field in schemas[doc.kind] %}
+        {% set suggested = doc.original.get(field) %}
+        <div class="field">
+          <label>{{ fields[field] }} <input name="{{ doc.kind }}.{{ field }}" value="{{ doc.fields.get(field, '') }}" maxlength="250"></label>
+          {% if suggested %}
+            <small>Hal. {{ suggested.page }}, baris {{ suggested.line }} · {{ suggested.source }}</small>
+          {% else %}
+            <small>Isi dari PDF sumber.</small>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </section>
+  {% endfor %}
+  <section>
+    <label>Catatan pemeriksaan <textarea name="note" maxlength="1000" rows="3">{{ packet.note }}</textarea></label>
+    <div class="actions">
+      <button class="secondary" name="action" value="save">Simpan perubahan</button>
+      <button name="action" value="finish">Selesaikan pemeriksaan</button>
+      {% if packet.reviewed %}<a href="{{ url_for('export', packet_id=packet.id) }}">Unduh JSON</a>{% endif %}
+    </div>
+  </section>
+</form>
+{% endblock %}
